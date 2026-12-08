@@ -1,3 +1,4 @@
+HEAD
 # AWS End-to-End DevOps Project
 
 ## Project Overview
@@ -42,7 +43,7 @@ The project uses a three-tier application architecture:
 
 ## Repository Structure
 
-```text
+text
 aws-end-to-end-devops/
 ├── app/
 │   ├── frontend/
@@ -57,7 +58,7 @@ aws-end-to-end-devops/
 ├── documentation/
 ├── README.md
 └── .gitignore
-```
+
 
 ## Project Status
 
@@ -75,3 +76,7 @@ The architecture and implementation details will be updated as each project phas
 ## Author
 
 Logeshwaran D
+
+# aws-end-to-end-devops
+End-to-End AWS DevOps CI/CD Project
+9f81e2ae0e4ff801db4b7d7240a7c38dd80330ec
