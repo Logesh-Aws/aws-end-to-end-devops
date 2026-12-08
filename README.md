@@ -1,82 +1,136 @@
-HEAD
 # AWS End-to-End DevOps Project
+
+An end-to-end DevOps portfolio project that demonstrates how to build, containerize, automate, deploy, and monitor a three-tier application on AWS.
 
 ## Project Overview
 
-This project demonstrates an end-to-end AWS DevOps implementation using Infrastructure as Code, CI/CD automation, containerization, Kubernetes orchestration, security scanning, and monitoring.
+The application is an Employee Management System with three tiers:
+
+- **Frontend:** React
+- **Backend:** Node.js and Express REST API
+- **Database:** MySQL
+
+The project is being developed incrementally, beginning with local application development and progressing toward AWS deployment and DevOps automation.
 
 ## Technology Stack
 
-- **Cloud:** AWS
-- **Infrastructure as Code:** Terraform
-- **Version Control:** Git and GitHub
-- **CI/CD:** Jenkins
-- **Containerization:** Docker and Docker Compose
-- **Container Registry:** Amazon Elastic Container Registry (ECR)
-- **Container Orchestration:** Kubernetes (Amazon EKS)
-- **Package Management:** Helm
-- **Code Quality:** SonarQube
-- **Security Scanning:** Trivy
-- **GitOps:** Argo CD
-- **Monitoring:** Prometheus, Grafana, and Amazon CloudWatch
-
-## Application Architecture
-
-The project uses a three-tier application architecture:
-
-1. **Frontend:** React
-2. **Backend:** Node.js
-3. **Database:** MySQL
-
-## Planned Implementation
-
-1. Prepare the local development environment.
-2. Develop the frontend, backend, and database integration.
-3. Provision AWS infrastructure using Terraform.
-4. Containerize the application using Docker.
-5. Build CI pipelines using Jenkins.
-6. Scan code and container images using SonarQube and Trivy.
-7. Store application images in Amazon ECR.
-8. Deploy the application to Amazon EKS using Kubernetes and Helm.
-9. Configure GitOps delivery using Argo CD.
-10. Implement monitoring and alerting using Prometheus, Grafana, and CloudWatch.
+| Area | Technologies |
+|---|---|
+| Frontend | React |
+| Backend | Node.js, Express.js |
+| Database | MySQL |
+| Source control | Git, GitHub |
+| Containers | Docker, Docker Compose |
+| CI/CD | Jenkins |
+| Code quality | SonarQube |
+| Security scanning | Trivy |
+| Infrastructure as Code | Terraform |
+| Container registry | Amazon ECR |
+| Orchestration | Kubernetes, Amazon EKS, Helm |
+| GitOps | Argo CD |
+| Monitoring | Prometheus, Grafana, Amazon CloudWatch |
 
 ## Repository Structure
 
-text
+```text
 aws-end-to-end-devops/
 ├── app/
 │   ├── frontend/
 │   └── backend/
-├── terraform/
+│       ├── src/
+│       │   ├── config/
+│       │   ├── controllers/
+│       │   ├── routes/
+│       │   └── server.js
+│       ├── package.json
+│       └── package-lock.json
 ├── docker/
+├── documentation/
+├── helm/
 ├── jenkins/
 ├── kubernetes/
-├── helm/
 ├── monitoring/
 ├── scripts/
-├── documentation/
-├── README.md
-└── .gitignore
+├── terraform/
+├── .gitignore
+└── README.md
+```
 
+## Development Environment
 
-## Project Status
+The local development environment uses Windows with Ubuntu on WSL2.
 
-**Current phase:** Development environment and repository setup.
+| Component | Current setup |
+|---|---|
+| Operating environment | Ubuntu on WSL2 |
+| Node.js | 24.23.0 (managed with NVM 0.40.3) |
+| npm | 11.21.3 |
+| Docker CLI | 29.1.3 |
+| Docker Desktop Engine | 29.10.1 |
+| Docker Compose | 5.8.1 |
+| Git | GitHub repository connected using SSH |
 
-The architecture and implementation details will be updated as each project phase is completed.
+Docker Engine connectivity was verified using `docker info` and `docker run hello-world`.
+
+## Current Development Progress
+
+### Completed
+
+- Created the GitHub repository and configured SSH authentication.
+- Created the project directory structure.
+- Configured the Ubuntu WSL2 development environment.
+- Installed Node.js 24 using NVM.
+- Configured Docker Desktop WSL2 integration.
+- Verified Docker Engine and Docker Compose.
+- Initialized the Node.js backend project.
+- Installed Express, mysql2, cors, dotenv, and nodemon.
+- Created the initial backend source folders and files.
+
+### In Progress
+
+- Implementing and verifying the Express backend server and health-check endpoint.
+- Investigating which process owns local port 5000 so the new backend can be tested separately from another existing project.
+
+### Planned
+
+- Complete employee REST APIs (create, read, update, delete).
+- Configure MySQL connectivity and database schema.
+- Develop the React frontend.
+- Integrate and test the frontend, backend, and database locally.
+- Containerize the application using Docker and Docker Compose.
+- Add Jenkins CI/CD pipelines.
+- Add SonarQube code-quality checks and Trivy security scans.
+- Provision AWS infrastructure using Terraform.
+- Push application images to Amazon ECR.
+- Deploy to Amazon EKS using Kubernetes and Helm.
+- Implement Argo CD GitOps.
+- Add Prometheus, Grafana, and CloudWatch monitoring.
+
+## Run the Backend Locally
+
+From the repository root:
+
+```bash
+cd app/backend
+npm install
+npm run dev
+```
+
+The development script uses Nodemon to restart the server when source files change.
+
+> The backend endpoint and database integration are still under development. Verify the health-check endpoint against this project's server before treating it as operational.
 
 ## Security Notes
 
-- Do not commit AWS access keys, private keys, passwords, or application secrets.
-- Keep Terraform state files out of version control and use a secured remote backend when configured.
-- Use least-privilege IAM permissions.
-- Store application secrets using an appropriate secrets-management solution.
+- Do not commit `.env` files, AWS credentials, access-key CSV files, private SSH keys, `.pem` files, or other secrets.
+- Keep Terraform state and plan files out of source control unless a secure, deliberate state-management approach is configured.
+- Use IAM roles and least-privilege permissions for AWS workloads.
+- Store application secrets in an appropriate secrets-management service rather than in source code.
 
-## Author
+## AWS Cost Awareness
 
-Logeshwaran D
+AWS resources can incur charges. Create infrastructure only when needed, monitor costs, and destroy temporary resources after testing when appropriate. Preserve any resources or data that must remain.
 
-# aws-end-to-end-devops
-End-to-End AWS DevOps CI/CD Project
-9f81e2ae0e4ff801db4b7d7240a7c38dd80330ec
+## Project Goal
+
+Build a practical, portfolio-ready project demonstrating the DevOps lifecycle: application development, version control, containerization, CI/CD, infrastructure provisioning, cloud deployment, GitOps, security, and monitoring.
