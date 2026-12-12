@@ -22,8 +22,6 @@ secrets/
 
 # AWS local configuration and credentials
 .aws/
-**/credentials
-**/config
 
 # Node.js
 node_modules/

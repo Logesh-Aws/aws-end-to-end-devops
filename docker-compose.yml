@@ -1,0 +1,73 @@
+services:
+
+  # MySQL Database
+  mysql:
+    image: mysql:8.4
+    container_name: devops-employee-mysql
+
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in root .env}
+      MYSQL_DATABASE: ${DB_NAME:-employee_db}
+      MYSQL_USER: ${DB_USER:?Set DB_USER in root .env}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in root .env}
+
+    volumes:
+      - employee_mysql_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+
+    networks:
+      - app-network
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mysqladmin ping -h 127.0.0.1 -u root -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+
+  # Node.js Backend
+  backend:
+    build:
+      context: ./app/backend
+      dockerfile: Dockerfile
+
+    container_name: devops-employee-backend
+
+    restart: unless-stopped
+
+    environment:
+      PORT: "5000"
+      DB_HOST: mysql
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-employee_db}
+      DB_PORT: "3306"
+
+    ports:
+      - "5000:5000"
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    networks:
+      - app-network
+
+
+# Docker volumes
+volumes:
+  employee_mysql_data:
+    name: devops-employee-mysql-data
+
+
+# Docker network
+networks:
+  app-network:
+    driver: bridge
