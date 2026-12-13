@@ -181,11 +181,37 @@ pipeline {
 
                         echo "Testing backend API through Nginx..."
 
-                        API_RESPONSE=$(docker exec \
-                            devops-employee-frontend \
-                            wget -qO- http://127.0.0.1/api/employees)
+                        echo "Waiting for backend API through Nginx..."
 
-                        printf '%s' "$API_RESPONSE" | grep -q '"id"'
+API_OK=false
+API_RESPONSE=""
+
+for attempt in $(seq 1 30); do
+    if API_RESPONSE=$(docker exec devops-employee-frontend \
+        wget -qO- http://127.0.0.1/api/employees 2>/dev/null) && \
+        printf '%s' "$API_RESPONSE" | grep -q '"id"'; then
+
+        API_OK=true
+        echo "Backend API is responding successfully."
+        echo "Successful attempt: ${attempt}"
+        break
+    fi
+
+    echo "Backend is not ready yet. Attempt ${attempt}/30."
+    sleep 2
+done
+
+if [ "$API_OK" != "true" ]; then
+    echo "ERROR: Backend API health check failed."
+
+    docker logs devops-employee-backend --tail 100 || true
+    docker logs devops-employee-frontend --tail 50 || true
+
+    exit 1
+fi
+
+echo "API response:"
+printf '%s\n' "$API_RESPONSE"		
 
                         MYSQL_AFTER=$(docker inspect \
                             --format '{{.Id}}' devops-employee-mysql)
