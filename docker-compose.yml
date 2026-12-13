@@ -61,10 +61,32 @@ services:
       - app-network
 
 
+  # React Frontend
+  frontend:
+    build:
+      context: ./app/frontend
+      dockerfile: Dockerfile
+
+    container_name: devops-employee-frontend
+
+    restart: unless-stopped
+
+    ports:
+      - "8080:80"
+
+    depends_on:
+      backend:
+        condition: service_started
+
+    networks:
+      - app-network
+
+
 # Docker volumes
 volumes:
   employee_mysql_data:
-    name: devops-employee-mysql-data
+    external: true
+    name: employee-mysql-data
 
 
 # Docker network
