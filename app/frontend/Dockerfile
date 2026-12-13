@@ -1,4 +1,4 @@
-# Stage 1: Build React application
+# Stage 1: Build and validate React application
 FROM node:22-alpine AS build
 
 WORKDIR /app
@@ -9,7 +9,9 @@ RUN npm ci
 
 COPY . .
 
-RUN npm run build
+# Run lint and production build
+RUN npm run lint && npm run build
+
 
 # Stage 2: Serve application using Nginx
 FROM nginx:alpine

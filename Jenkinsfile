@@ -18,12 +18,10 @@ pipeline {
         stage('Frontend Lint and Build') {
             steps {
                 sh '''
-                    docker run --rm \
-                    --user "$(id -u):$(id -g)" \
-                    -v "$WORKSPACE/app/frontend:/app" \
-                    -w /app \
-                    node:22-alpine \
-                    sh -c "npm ci && npm run lint && npm run build"
+                    docker build \
+                    --target build \
+                    --tag employiq-frontend-ci:${BUILD_NUMBER} \
+                    ./app/frontend
                 '''
             }
         }
@@ -32,7 +30,7 @@ pipeline {
             steps {
                 sh '''
                     docker build \
-                    -t employiq-backend:${BUILD_NUMBER} \
+                    --tag employiq-backend:${BUILD_NUMBER} \
                     ./app/backend
                 '''
             }
@@ -42,7 +40,7 @@ pipeline {
             steps {
                 sh '''
                     docker build \
-                    -t employiq-frontend:${BUILD_NUMBER} \
+                    --tag employiq-frontend:${BUILD_NUMBER} \
                     ./app/frontend
                 '''
             }
