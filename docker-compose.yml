@@ -34,9 +34,7 @@ services:
 
   # Node.js Backend
   backend:
-    build:
-      context: ./app/backend
-      dockerfile: Dockerfile
+    image: logesh0214/employiq-backend:${IMAGE_TAG:-6}
 
     container_name: devops-employee-backend
 
@@ -63,9 +61,7 @@ services:
 
   # React Frontend
   frontend:
-    build:
-      context: ./app/frontend
-      dockerfile: Dockerfile
+    image: logesh0214/employiq-frontend:${IMAGE_TAG:-6}
 
     container_name: devops-employee-frontend
 
