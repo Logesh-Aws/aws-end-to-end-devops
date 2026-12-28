@@ -49,3 +49,8 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Terraform variable files and workspace state
+*.tfvars
+*.tfvars.json
+terraform.tfstate.d/
