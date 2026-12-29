@@ -54,3 +54,10 @@ Thumbs.db
 *.tfvars
 *.tfvars.json
 terraform.tfstate.d/
+terraform/eks/terraform.tfvars
+# Local credentials and environment files
+!**/.env.example
+# Terraform local files and secrets
+.terraform/
+terraform.tfvars
+# Terraform crash logs
