@@ -1,4 +1,4 @@
-﻿data "aws_caller_identity" "current" {}
+data "aws_caller_identity" "current" {}
 
 # Read the already-deployed networking Terraform state.
 data "terraform_remote_state" "networking" {
@@ -149,7 +149,7 @@ resource "aws_eks_cluster" "this" {
 
 # Obtain OIDC issuer for IAM Roles for Service Accounts.
 data "aws_eks_cluster" "this" {
-  name = aws_eks_cluster.this.name
+  name = var.cluster_name
 }
 
 data "tls_certificate" "eks_oidc" {
@@ -316,3 +316,4 @@ resource "aws_eks_addon" "ebs_csi" {
     aws_eks_node_group.this
   ]
 }
+
